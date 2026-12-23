@@ -34,6 +34,7 @@ class EnterScore:
                 # save user_input in self.text_db and post event that the entry has been finished
                 elif (len(self.user_input) >= self.min_length) and (event.key == pygame.K_RETURN):
                     self.text_db = self.user_input
+                    self.user_input = ''
                     Events.post_finished_entry(self.text_db)
         
         self.text_score = self.font.render("New Highscore: " + str(score), pygame.Color(255, 0, 0))
